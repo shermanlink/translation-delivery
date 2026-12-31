@@ -9,6 +9,7 @@ multi-section geometry/image width, and XLSX basic path.
 
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -104,9 +105,12 @@ def write_xlsx(path, a1_text):
 
 
 def run(script, *args):
+    env = dict(os.environ)
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
     return subprocess.run(
         [sys.executable, str(SCRIPTS / script), *map(str, args)],
-        capture_output=True, text=True,
+        capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
     )
 
 
