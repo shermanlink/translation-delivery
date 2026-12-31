@@ -1,0 +1,7 @@
+# Core scripts: Python 3.10+ standard library only.
+# Optional readers used by preflight.py / validate_delivery.py:
+pdfplumber>=0.11
+openpyxl>=3.1
+python-pptx>=0.6.23
+# Only used by evals/ab-test/translate_fixture.py:
+lxml>=4.9
